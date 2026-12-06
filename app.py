@@ -14,7 +14,7 @@ with st.sidebar:
 
     with st.expander("Tab 1 - My Profile", expanded=True):
         st.write("*Name:* Krithik A")
-        st.write("*Year:* 2nd Year")
+        st.write("*Year:* 3rd Year")
         st.write("*College:* Sethu Institute of Technology")
 
         st.markdown("### Self Introduction:")
