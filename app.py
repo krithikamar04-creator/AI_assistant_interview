@@ -82,33 +82,23 @@ client = Groq(api_key=key)
 
 # Generate Button
 if st.button("Generate Response"):
-
     prompt = f"""
     Generate exactly 5 technical interview questions
     for the job role: {role}.
-
     Difficulty level: {difficulty}.
-
     For each question provide:
     1. Interview question
     2. What the interviewer is looking for
-
     Present the questions in a professional format.
     """
-  try:
+    try:
         with st.spinner("Generating interview questions..."):
-
             response = client.chat.completions.create(
                 model=selected_model,
                 messages=[
                     {
                         "role": "system",
-                        "content": (
-                            "You are a technical interviewer "
-                            "with 10 years of experience. "
-                            "Generate relevant and professional "
-                            "technical interview questions."
-                        )
+                        "content": "You are a technical interviewer with 10 years of experience."
                     },
                     {
                         "role": "user",
@@ -117,13 +107,9 @@ if st.button("Generate Response"):
                 ],
                 temperature=0.7
             )
-
             output = response.choices[0].message.content
-
         st.success("Interview Questions Generated Successfully!")
-
         st.subheader(f"{role} - Interview Questions (5)")
         st.markdown(output)
-
     except Exception as e:
         st.error(f"Error: {e}")
