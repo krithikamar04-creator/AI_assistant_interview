@@ -7,7 +7,44 @@ st.set_page_config(
     page_icon="🤖",
     layout="wide"
 )
+st.markdown("""
+<style>
 
+.stApp {
+    background: linear-gradient(135deg, #071426, #102B46);
+    color: white;
+}
+
+h1, h2, h3, p, label {
+    color: #FFFFFF !important;
+}
+
+.stButton > button {
+    background-color: #00D4FF;
+    color: #071426;
+    border-radius: 10px;
+    border: none;
+    font-weight: bold;
+    padding: 10px 25px;
+}
+
+.stButton > button:hover {
+    background-color: #00A8CC;
+    color: white;
+}
+
+[data-testid="stSidebar"] {
+    background-color: #0B1F35;
+}
+
+div[data-baseweb="select"] > div {
+    background-color: #163653;
+    color: white;
+    border-radius: 8px;
+}
+
+</style>
+""", unsafe_allow_html=True)
 # Sidebar - My Profile
 with st.sidebar:
     st.title("My Portfolio")
